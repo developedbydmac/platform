@@ -1,0 +1,65 @@
+{
+  "platform": {
+    "name": "app-pipeline",
+    "repo": "https://github.com/developedbydmac/app-pipeline",
+    "repoPublic": false
+  },
+  "apps": [
+    {
+      "id": "kids-hub",
+      "name": "Kids Hub",
+      "audience": "Kids, ages 8 to 12",
+      "summary": "Career learning games with one front door: Career Quest leads into vet, officer, mechanic and sports worlds.",
+      "pages": 5,
+      "saves": "Browser only, one backup code for all five games",
+      "repoPublic": false,
+      "url": null,
+      "plannedHosting": "GitHub Pages (free) once the repo is public"
+    },
+    {
+      "id": "home-school",
+      "name": "Home School",
+      "audience": "Families, grades 2 to 4",
+      "summary": "Every class in one place, with daily morning work, progress per kid and end-of-grade practice.",
+      "pages": 1,
+      "saves": "Browser only, with a grown-up backup code",
+      "repoPublic": false,
+      "url": null,
+      "plannedHosting": "GitHub Pages or AWS, once it's ready to share"
+    },
+    {
+      "id": "operation-graduation",
+      "name": "Operation Graduation",
+      "audience": "Me",
+      "summary": "My study and project planner: degree courses paired with the DevOps and SRE skills and projects that use them.",
+      "pages": 3,
+      "saves": "Browser only, with one backup code",
+      "repoPublic": false,
+      "url": null,
+      "plannedHosting": "Private: AWS S3 and CloudFront through Terraform, or GitHub Pro"
+    },
+    {
+      "id": "lock-in",
+      "name": "Lock-In",
+      "audience": "Me",
+      "summary": "A personal planner I use every day.",
+      "pages": 1,
+      "saves": "Browser only, with a backup file or code",
+      "repoPublic": false,
+      "url": null,
+      "plannedHosting": "Private: AWS S3 and CloudFront through Terraform, or GitHub Pro"
+    }
+  ],
+  "related": [
+    {
+      "name": "HoopTapes",
+      "summary": "NBA alerts capstone on AWS: ECS Fargate, Terraform, GitOps and SLOs on a sprint roadmap.",
+      "repo": "https://github.com/developedbydmac/hooptapes"
+    },
+    {
+      "name": "PayFlow",
+      "summary": "QA automation project: Playwright and TypeScript test framework for a payments flow.",
+      "repo": "https://github.com/developedbydmac/payflow"
+    }
+  ]
+}

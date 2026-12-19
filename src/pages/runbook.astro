@@ -1,0 +1,41 @@
+---
+import Base from "../layouts/Base.astro";
+---
+<Base title="Runbook">
+  <p class="eyebrow">When something breaks</p>
+  <h1>Runbook</h1>
+  <p class="lead">The same four cases cover every app on the platform. Each starts with how I'd notice it.</p>
+
+  <h2>1. The pipeline is red</h2>
+  <p class="muted">Noticed by: a red check on the commit or pull request, and an email from GitHub.</p>
+  <ol class="steps">
+    <li>Open the failed run and find the first red step.</li>
+    <li><strong>Build failed:</strong> run <code>npm run build</code> locally; the error names the file.</li>
+    <li><strong>Test failed:</strong> open the Playwright report saved with the run. It has a trace of the failing step.</li>
+    <li><strong>Deploy failed:</strong> check the Pages source is GitHub Actions, or that the AWS role still trusts the repo.</li>
+    <li><strong>Verify failed:</strong> the live site still shows the old commit. Wait two minutes and re-run; if it repeats, treat it as case 3.</li>
+  </ol>
+  <p class="callout">A red pipeline never changes the live site. Deploys only run after build and tests pass.</p>
+
+  <h2>2. The site is down</h2>
+  <p class="muted">Noticed by: the uptime workflow fails and emails me.</p>
+  <ol class="steps">
+    <li>Open the live address and its <code>/health.json</code>.</li>
+    <li>If GitHub Pages is down for everyone, check GitHub's status page and wait.</li>
+    <li>If only this app is down, re-run the last green pipeline on <code>main</code>.</li>
+    <li>Log it: date, what broke, how long, what fixed it.</li>
+  </ol>
+
+  <h2>3. A deploy shipped the wrong version</h2>
+  <p class="muted">Noticed by: something looks broken right after a push.</p>
+  <ol class="steps">
+    <li>Find the bad commit with <code>git log --oneline -5</code>.</li>
+    <li>Roll back with <code>git revert &lt;commit&gt;</code> and push. The pipeline tests and ships the reverted version.</li>
+    <li>Check <code>/health.json</code> shows the new commit.</li>
+    <li>Fix the real problem on a branch, through a pull request.</li>
+  </ol>
+
+  <h2>4. Someone lost their progress</h2>
+  <p class="muted">Noticed by: a new phone, a cleared browser or a different browser.</p>
+  <p>Progress lives only in the browser, so there's nothing to restore from a server. If they saved a backup, they load it from the app's Backup button. If not, progress starts over, and the app reminds them to back up every two weeks.</p>
+</Base>

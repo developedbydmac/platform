@@ -1,0 +1,45 @@
+---
+import "../styles/global.css";
+interface Props { title: string; description?: string; }
+const { title, description = "One pipeline that builds, tests, ships and watches every app I run." } = Astro.props;
+const base = import.meta.env.BASE_URL;
+const nav = [
+  { href: `${base}`, label: "Apps" },
+  { href: `${base}pipeline/`, label: "Pipeline" },
+  { href: `${base}status/`, label: "Status" },
+  { href: `${base}runbook/`, label: "Runbook" },
+  { href: `${base}about/`, label: "About" },
+];
+const here = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · DevelopedByDMac Platform</title>
+    <meta name="description" content={description} />
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+  </head>
+  <body>
+    <header class="site">
+      <div class="wrap">
+        <a class="brand" href={base}>DevelopedByDMac <span>Platform</span></a>
+        <nav class="main" aria-label="Main">
+          {nav.map((n) => (
+            <a href={n.href} aria-current={here === n.href ? "page" : undefined}>{n.label}</a>
+          ))}
+        </nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <slot />
+    </main>
+    <footer class="site">
+      <div class="wrap">
+        Built with Astro and shipped by the same pipeline it describes. Daquan McDaniel ·
+        <a href="https://github.com/developedbydmac">GitHub</a>
+      </div>
+    </footer>
+  </body>
+</html>

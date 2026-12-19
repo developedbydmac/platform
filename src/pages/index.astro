@@ -1,0 +1,54 @@
+---
+import Base from "../layouts/Base.astro";
+import StatusBadge from "../components/StatusBadge.astro";
+import StatusScript from "../components/StatusScript.astro";
+import data from "../data/apps.json";
+const base = import.meta.env.BASE_URL;
+---
+<Base title="Apps">
+  <p class="eyebrow">DevOps · SRE · Platform</p>
+  <h1>One pipeline. Every app.</h1>
+  <p class="lead">
+    Each of my apps lives in its own repo and ships through one shared pipeline: it builds,
+    runs browser tests on desktop and phone, deploys only when the tests pass, checks the live
+    version, and gets watched by an uptime check. This site is the front door to all of it.
+  </p>
+
+  <h2>Apps on the platform</h2>
+  <div class="grid">
+    {data.apps.map((a) => (
+      <article class="card" data-testid="app-card">
+        <StatusBadge id={a.id} url={a.url} />
+        <h3><a href={`${base}apps/${a.id}/`}>{a.name}</a></h3>
+        <p>{a.summary}</p>
+        <div class="tags">
+          <span class="tag">{a.audience}</span>
+          <span class="tag">Playwright</span>
+          <span class="tag">GitHub Actions</span>
+        </div>
+        <span class="meta">{a.url ? "Live" : a.plannedHosting}</span>
+      </article>
+    ))}
+  </div>
+
+  <h2>What every app gets</h2>
+  <div class="stages">
+    <div class="stage"><strong>Build</strong><span>One command writes the site and a health file with its commit.</span></div>
+    <div class="stage"><strong>Test</strong><span>Playwright on desktop and phone, every push and pull request.</span></div>
+    <div class="stage"><strong>Deploy</strong><span>GitHub Pages or S3 and CloudFront, only from main, only when green.</span></div>
+    <div class="stage"><strong>Verify</strong><span>Waits until the live site serves the new commit, or fails loudly.</span></div>
+    <div class="stage"><strong>Watch</strong><span>Uptime check every 6 hours, runbook for when it breaks.</span></div>
+  </div>
+  <p><a href={`${base}pipeline/`}>How the pipeline works →</a></p>
+
+  <h2>Related work</h2>
+  <div class="grid">
+    {data.related.map((r) => (
+      <article class="card">
+        <h3><a href={r.repo}>{r.name}</a></h3>
+        <p>{r.summary}</p>
+      </article>
+    ))}
+  </div>
+  <StatusScript />
+</Base>

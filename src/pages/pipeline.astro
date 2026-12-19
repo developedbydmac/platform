@@ -1,0 +1,63 @@
+---
+import Base from "../layouts/Base.astro";
+const base = import.meta.env.BASE_URL;
+---
+<Base title="Pipeline">
+  <p class="eyebrow">How it works</p>
+  <h1>The pipeline</h1>
+  <p class="lead">
+    One reusable GitHub Actions workflow in <code>app-pipeline</code>. Each app keeps a synced
+    copy and calls it with its name and where to deploy. Fixing the pipeline once fixes it
+    for every app.
+  </p>
+
+  <h2>Stages</h2>
+  <div class="stages">
+    <div class="stage"><strong>Plan</strong><span>Decides whether this run deploys: only pushes to main, never pull requests.</span></div>
+    <div class="stage"><strong>Build</strong><span><code>npm run build</code> writes <code>dist/</code> and <code>health.json</code> with the commit.</span></div>
+    <div class="stage"><strong>Check</strong><span>Fails if the page is missing or the health file names another commit.</span></div>
+    <div class="stage"><strong>Test</strong><span>Playwright on Desktop Chrome and a Pixel 7, with traces kept on failure.</span></div>
+    <div class="stage"><strong>Deploy</strong><span>GitHub Pages, or S3 with a CloudFront cache clear, through keyless OIDC.</span></div>
+    <div class="stage"><strong>Verify</strong><span>Polls the live <code>health.json</code> until it shows this commit.</span></div>
+  </div>
+
+  <h2>The contract</h2>
+  <p>Any app can join the platform if it does three things:</p>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Command</th><th>What it must do</th></tr></thead>
+      <tbody>
+        <tr><td><code>npm ci</code></td><td>Install from a committed lock file</td></tr>
+        <tr><td><code>npm run build</code></td><td>Write <code>dist/index.html</code> and <code>dist/health.json</code></td></tr>
+        <tr><td><code>npm test</code></td><td>Run Playwright against the built site</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="muted">This site follows the same contract: it's an Astro project, and the pipeline treats it like any other app.</p>
+
+  <h2>Where apps can run</h2>
+  <div class="table-scroll">
+    <table>
+      <thead><tr><th>Target</th><th>When I use it</th><th>What's involved</th></tr></thead>
+      <tbody>
+        <tr><td>GitHub Pages</td><td>Public apps and this site</td><td>Free, set by <code>DEPLOY_TARGET=pages</code></td></tr>
+        <tr><td>S3 and CloudFront</td><td>Apps that live in private repos</td><td>Terraform module with a keyless GitHub deploy role, about cents a month</td></tr>
+        <tr><td>None</td><td>Apps still being built</td><td>Build and test only; nothing goes live</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Adding an app</h2>
+  <pre><code>bash scripts/new-app.sh my-app my-app "My App"</code></pre>
+  <p>That one command creates the repo layout, tests, CI and runbook, already wired to the pipeline.</p>
+
+  <h2>Practices</h2>
+  <ul class="plain">
+    <li><strong>Platform thinking:</strong> one paved road, so a new app gets build, tests, deploy and monitoring for free.</li>
+    <li><strong>Deploy safety:</strong> nothing deploys from a pull request, and a red test blocks the release.</li>
+    <li><strong>Verification:</strong> a deploy only counts once the live site proves it's serving the new commit.</li>
+    <li><strong>Infrastructure as code:</strong> the AWS hosting option is Terraform, checked with <code>fmt</code> and <code>validate</code> on every change.</li>
+    <li><strong>Least privilege:</strong> AWS access through OIDC, with no stored keys.</li>
+  </ul>
+  <p><a href={`${base}status/`}>See what's up right now →</a></p>
+</Base>

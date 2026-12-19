@@ -1,0 +1,42 @@
+---
+import Base from "../layouts/Base.astro";
+import StatusBadge from "../components/StatusBadge.astro";
+import StatusScript from "../components/StatusScript.astro";
+import data from "../data/apps.json";
+const base = import.meta.env.BASE_URL;
+const rows = [
+  { id: "platform", name: "This site", url: base, plannedHosting: "GitHub Pages" },
+  ...data.apps,
+];
+---
+<Base title="Status">
+  <p class="eyebrow">Right now</p>
+  <h1>Status</h1>
+  <p class="lead">
+    This page asks each live app for its <code>health.json</code> as you load it, so what you
+    see is current. Apps that aren't hosted yet say so.
+  </p>
+  <div class="table-scroll">
+    <table data-testid="status-table">
+      <thead><tr><th>App</th><th>State</th><th>Last built</th><th>Hosting</th></tr></thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr>
+            <td>{r.name}</td>
+            <td><StatusBadge id={r.id} url={r.url} /></td>
+            <td data-built-for={r.id} class="muted">{r.url ? "…" : "—"}</td>
+            <td class="muted">{r.url ? "Live" : r.plannedHosting}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>How I watch them</h2>
+  <ul class="plain">
+    <li><strong>After every deploy:</strong> the pipeline waits until the live site serves the new commit.</li>
+    <li><strong>Every 6 hours:</strong> an uptime workflow reads each live app's health file and fails, with an email, if one is down.</li>
+    <li><strong>When one breaks:</strong> I follow the <a href={`${base}runbook/`}>runbook</a> and log the incident.</li>
+  </ul>
+  <StatusScript />
+</Base>

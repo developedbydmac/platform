@@ -1,0 +1,48 @@
+---
+import Base from "../../layouts/Base.astro";
+import StatusBadge from "../../components/StatusBadge.astro";
+import StatusScript from "../../components/StatusScript.astro";
+import data from "../../data/apps.json";
+
+export function getStaticPaths() {
+  return data.apps.map((a) => ({ params: { id: a.id }, props: { app: a } }));
+}
+const { app } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+<Base title={app.name} description={app.summary}>
+  <p class="eyebrow"><a href={base}>Apps</a> / {app.name}</p>
+  <h1>{app.name}</h1>
+  <p class="lead">{app.summary}</p>
+  <StatusBadge id={app.id} url={app.url} />
+
+  <h2>At a glance</h2>
+  <div class="table-scroll">
+    <table>
+      <tbody>
+        <tr><th>Who it's for</th><td>{app.audience}</td></tr>
+        <tr><th>Pages</th><td>{app.pages}</td></tr>
+        <tr><th>Saved progress</th><td>{app.saves}</td></tr>
+        <tr><th>Hosting</th><td>{app.url ? <a href={app.url}>{app.url}</a> : app.plannedHosting}</td></tr>
+        <tr><th>Source</th><td>{app.repoPublic ? <a href={`https://github.com/developedbydmac/${app.id}`}>developedbydmac/{app.id}</a> : "Private repo"}</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>How it ships</h2>
+  <ol class="steps">
+    <li>A change goes up as a pull request. The pipeline builds the app and runs its Playwright tests on a desktop and a phone screen.</li>
+    <li>Merging to <code>main</code> runs the same checks again, then deploys only if they pass.</li>
+    <li>After a deploy, the pipeline reads <code>/health.json</code> until the live site shows the new commit.</li>
+    <li>Once it's live, the uptime check reads the same file every 6 hours and fails if the app is down.</li>
+  </ol>
+
+  <h2>Why there's no server</h2>
+  <p>
+    {app.audience.startsWith("Kids") || app.audience.startsWith("Families")
+      ? "This app is for children, so it keeps no accounts and stores nothing on a server. Progress stays in the browser, and a backup code moves it between devices."
+      : "It's my own app, so for now progress stays in the browser with a backup code. Syncing across devices is a later step, and only for my own apps."}
+  </p>
+  <p><a href={`${base}runbook/`}>What I do when it breaks →</a></p>
+  <StatusScript />
+</Base>

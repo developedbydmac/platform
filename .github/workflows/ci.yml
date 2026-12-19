@@ -1,0 +1,28 @@
+# Runs the shared pipeline. pipeline.yml is a copy of app-pipeline's static-app.yml,
+# kept in step by scripts/sync-from-pipeline.sh.
+# Deploys to GitHub Pages on its own once the repo is public. Set the repo variable
+# DEPLOY_TARGET to override (none | pages | s3).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  pipeline:
+    uses: ./.github/workflows/pipeline.yml
+    with:
+      app-name: platform
+      deploy-target: ${{ vars.DEPLOY_TARGET || (github.event.repository.private && 'none' || 'pages') }}
+      site-url: ${{ vars.SITE_URL || '' }}

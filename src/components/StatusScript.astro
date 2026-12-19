@@ -1,0 +1,23 @@
+<script>
+  // Reads each live app's health.json and shows whether it's up and which commit it runs.
+  type Health = { app?: string; status?: string; commit?: string; builtAt?: string };
+  async function check(el: HTMLElement) {
+    const base = (el.dataset.url || "").replace(/\/$/, "");
+    const id = el.dataset.statusFor || "";
+    el.setAttribute("data-testid", `status-${id}`);
+    try {
+      const res = await fetch(`${base}/health.json?t=${Date.now()}`, { cache: "no-store" });
+      if (!res.ok) throw new Error(String(res.status));
+      const h: Health = await res.json();
+      if (h.status !== "ok") throw new Error("status " + h.status);
+      el.className = "badge up";
+      el.textContent = `Up · ${String(h.commit || "").slice(0, 7)}`;
+      const built = document.querySelector<HTMLElement>(`[data-built-for="${id}"]`);
+      if (built && h.builtAt) built.textContent = new Date(h.builtAt).toLocaleString();
+    } catch {
+      el.className = "badge down";
+      el.textContent = "Down";
+    }
+  }
+  document.querySelectorAll<HTMLElement>("[data-status-for]").forEach(check);
+</script>

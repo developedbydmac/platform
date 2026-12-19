@@ -1,0 +1,10 @@
+---
+// A badge the status script fills in. Apps with no live address say so instead of guessing.
+interface Props { id: string; url: string | null; }
+const { id, url } = Astro.props;
+---
+{url ? (
+  <span class="badge checking" data-status-for={id} data-url={url}>Checking…</span>
+) : (
+  <span class="badge private" data-testid={`status-${id}`}>Not hosted yet</span>
+)}
