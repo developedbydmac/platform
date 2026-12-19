@@ -85,7 +85,7 @@ jobs:
           node-version: ${{ inputs.node-version }}
           cache: npm
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ inputs.python-version }}
 
