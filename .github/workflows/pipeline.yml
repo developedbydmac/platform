@@ -145,7 +145,7 @@ jobs:
 
       - name: Package for GitHub Pages
         if: steps.plan.outputs.deploy == 'pages'
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: dist/
 
