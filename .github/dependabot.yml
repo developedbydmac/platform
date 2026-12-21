@@ -8,6 +8,7 @@ updates:
     directory: /
     schedule:
       interval: weekly
-    groups:
-      playwright:
-        patterns: ["@playwright/*"]
+    ignore:
+      # @astrojs/check supports TypeScript 5 and 6 only. Bump this by hand once it supports 7.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
